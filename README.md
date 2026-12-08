@@ -130,32 +130,25 @@ The project strengthened my ability to translate mathematical concepts into algo
 
 ## How to Run
 
-Clone the repository:
+1. Download the repository by clicking **Code → Download ZIP** on its GitHub page.
+2. Extract the downloaded ZIP file.
+3. Open a terminal in the extracted project folder.
+4. Run the program:
 
 ```bash
-git clone https://github.com/Lilian-Mousavijad/composite-simpsons-rule.git
+python simpson_rule.py
 ```
 
-Navigate to the project directory:
-
-```bash
-cd composite-simpsons-rule
-```
-
-Run the program:
-
-```bash
-python simpsons_rule.py
-```
-
-The program will prompt you to enter the function values, the spacing between consecutive points, and the index for the single-panel calculation.
+The program will prompt you to enter the function values, the spacing between consecutive points, and the starting index for the single-panel calculation.
 
 ## Testing
 
-The implementation includes a test using \(f(x)=x^2\), for which Simpson's 1/3 Rule produces the exact integral.
+The implementation includes tests using \(f(x)=x^2\), for which Simpson's 1/3 Rule produces the exact integral.
 
-To run the test:
+To run the tests, use:
 
 ```bash
-python -c "from simpsons_rule import test_simpson; test_simpson()"
+python -c "from simpson_rule import test_simpson; test_simpson()"
 ```
+
+The tests check both the composite Simpson's 1/3 Rule and the single-panel calculation against their expected results.
