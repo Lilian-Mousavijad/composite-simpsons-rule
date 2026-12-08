@@ -15,12 +15,13 @@ The program takes function values at equally spaced points as input, rather than
 
 Simpson's 1/3 Rule approximates a function over an interval by fitting a quadratic polynomial through three equally spaced points. The area under the resulting parabola is then used to estimate the integral.
 
-For three points \(x_0, x_1, x_2\), with equal spacing \(h\), the single-panel formula is:
+For three points, \(x_0\), \(x_1\), and \(x_2\), with equal spacing \(h\), the single-panel formula is:
 
-\[
+$$
 \int_{x_0}^{x_2} f(x)\,dx
-\approx \frac{h}{3}(y_0+4y_1+y_2)
-\]
+\approx
+\frac{h}{3}(y_0+4y_1+y_2)
+$$
 
 where \(y_i=f(x_i)\).
 
@@ -28,15 +29,16 @@ where \(y_i=f(x_i)\).
 
 For a larger interval divided into an even number of equally spaced subintervals, the formula is extended by combining multiple parabolic segments:
 
-\[
-\int_{x_0}^{x_n}f(x)\,dx
-\approx \frac{h}{3}
-\left[
-y_0+y_n+
-4\sum_{\substack{i=1\\i\text{ odd}}}^{n-1}y_i+
-2\sum_{\substack{i=2\\i\text{ even}}}^{n-2}y_i
-\right]
-\]
+$$
+\begin{aligned}
+\int_{x_0}^{x_n} f(x)\,dx
+\approx \frac{h}{3}\Bigg[
+&y_0+y_n \\
+&+4\sum_{\substack{i=1\\i\text{ odd}}}^{n-1}y_i \\
+&+2\sum_{\substack{i=2\\i\text{ even}}}^{n-2}y_i
+\Bigg]
+\end{aligned}
+$$
 
 Here, \(h\) is the distance between consecutive points, and \(n\) is the number of subintervals.
 
@@ -73,9 +75,9 @@ The implementation also includes input validation to check the number of data po
 
 Consider the function:
 
-\[
+$$
 f(x)=x^2
-\]
+$$
 
 We want to approximate its integral over the interval \([0,4]\), using equally spaced points with \(h=1\).
 
@@ -91,33 +93,33 @@ The corresponding function values are:
 
 Using the composite Simpson's 1/3 Rule:
 
-\[
+$$
 \begin{aligned}
 I &\approx \frac{1}{3}[0+16+4(1+9)+2(4)]\\
 &=\frac{64}{3}\\
 &\approx 21.3333
 \end{aligned}
-\]
+$$
 
 The exact integral is also:
 
-\[
+$$
 \int_0^4 x^2\,dx=\frac{64}{3}
-\]
+$$
 
 Since Simpson's 1/3 Rule is exact for polynomial functions of degree up to three, the approximation gives the exact result in this example.
 
 The program also supports calculating the integral over a selected segment. For example, using the points corresponding to \([1,3]\), the result is:
 
-\[
+$$
 \int_1^3 x^2\,dx=\frac{26}{3}\approx 8.6667
-\]
+$$
 
 ## What I Learned
 
 Through this project, I gained practical experience translating a numerical integration method into a working Python implementation. Rather than relying on existing numerical libraries, I implemented the mathematical formulas and calculations myself using core Python.
 
-This helped me develop a better understanding of how the composite Simpson's 1/3 Rule works, particularly how the function values are weighted and combined across successive subintervals. Implementing both the composite and single-panel versions also helped me understand how the method can be applied to an entire interval or a selected part of it.
+This helped me develop a better understanding of how the composite Simpson's 1/3 Rule works, particularly how function values are weighted and combined across successive subintervals. Implementing both the composite and single-panel versions also helped me understand how the method can be applied to an entire interval or a selected part of it.
 
 The project strengthened my ability to translate mathematical concepts into algorithms, work with numerical data, and structure a program into reusable functions with input validation.
 
